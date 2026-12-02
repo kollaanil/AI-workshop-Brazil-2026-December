@@ -764,7 +764,7 @@ function render(){
     const nIdeas = IDEAS.length;
     html = `<div class="proto"><span class="tag" style="${S.conn==='live'?'background:var(--green);color:#fff':''}">${S.conn==='live'?'LIVE':LIVE?'NOT CONNECTED':'OFFLINE DEMO'}</span>${statusChip()}
       <span class="pill" style="margin-left:0">${nIdeas} ideas · ${SCORES.length} scores · ${VOTERS()} votes</span>
-      <span class="note" style="display:flex;gap:8px;align-items:center"><button class="ghost" id="lnk" style="background:transparent;border:1px solid #2F5BAA;color:var(--body);padding:5px 12px;border-radius:999px">🔗 Links</button><button class="ghost" id="demoBtn" style="background:transparent;border:1px solid #2F5BAA;color:var(--body);padding:5px 12px;border-radius:999px">Load demo data</button><button class="ghost" id="resetBtn" style="background:transparent;border:1px solid var(--pink);color:var(--pink);padding:5px 12px;border-radius:999px">Reset workshop</button></span></div>
+      <span class="note" style="display:flex;gap:8px;align-items:center"><button class="ghost" id="privBtn" style="background:${S.priv?'var(--yellow)':'transparent'};border:1px solid ${S.priv?'var(--yellow)':'#2F5BAA'};color:${S.priv?'var(--navy)':'var(--body)'};padding:5px 12px;border-radius:999px;font-weight:${S.priv?800:400}">${S.priv?'🔒 Private: ON (teams paused)':'🔓 Private mode'}</button><button class="ghost" id="lnk" style="background:transparent;border:1px solid #2F5BAA;color:var(--body);padding:5px 12px;border-radius:999px">🔗 Links</button><button class="ghost" id="demoBtn" style="background:transparent;border:1px solid #2F5BAA;color:var(--body);padding:5px 12px;border-radius:999px">Load demo data</button><button class="ghost" id="resetBtn" style="background:transparent;border:1px solid var(--pink);color:var(--pink);padding:5px 12px;border-radius:999px">Reset workshop</button></span></div>
       <div class="console"><aside class="rail">${rail()}</aside><div class="main">
       <div class="topbar"><span class="crumb">${sec.k!=='·'?'Section '+sec.k+' · ':''}${st.crumb}</span>
         ${sec.min?`<span class="pill">⏱ <span class="timer" id="tm">${fmtT(S.timer.left)}</span> <button class="ghost" id="tgl" style="padding:3px 10px">${S.timer.run?'Pause':'Start'}</button></span>`:''}</div>
@@ -792,13 +792,14 @@ function homePage(){
    <div class="grid g2" style="margin-top:16px;max-width:900px"><a href="#/poll" class="card" style="border-color:var(--pink);text-decoration:none;color:#fff" ><div class="row">${QR(linkTo('poll'),110)}<div><div class="lab" style="color:var(--pink)">Poll</div><h3>Everyone, on their phone</h3></div></div></a>
    <a href="#/facilitator" class="card" style="border-color:var(--cyan);text-decoration:none;color:#fff"><div class="lab" style="color:var(--cyan)">Facilitators</div><h3>Open the console (PIN)</h3></a></div>${brandBars()}</div>`;
 }
-function go(i){ S.step = Math.max(0, Math.min(STEPS.length-1, i)); S.pollEdit=false; if (S.view==='console'){ S._localNav=true; kvSet('step', S.step).then(()=>{ S._localNav=false; }); } render(); window.scrollTo(0,0); }
+function go(i){ S.step = Math.max(0, Math.min(STEPS.length-1, i)); S.pollEdit=false; if (S.view==='console' && !S.priv){ S._localNav=true; kvSet('step', S.step).then(()=>{ S._localNav=false; }); } render(); window.scrollTo(0,0); }
 function bind(){
   const $ = s => app.querySelector(s);
   $('#pinGo') && ($('#pinGo').onclick = ()=>{ if ($('#pin').value===PIN){ S.fac=true; try{sessionStorage.setItem('ws_fac','1')}catch(e){} _lastHtml=''; render(); } else alert('Wrong PIN'); });
   $('#pin') && ($('#pin').onkeydown = e=>{ if(e.key==='Enter') $('#pinGo').click(); });
   $('#prev') && ($('#prev').onclick = ()=>go(S.step-1));
   $('#next') && ($('#next').onclick = ()=>go(S.step+1));
+  $('#privBtn') && ($('#privBtn').onclick = ()=>{ S.priv=!S.priv; if(!S.priv) kvSet('step', S.step); _lastHtml=''; render(); });
   $('#lnk') && ($('#lnk').onclick = ()=>window.open(baseUrl()+'#/','_blank'));
   $('#demoBtn') && ($('#demoBtn').onclick = loadDemo);
   $('#resetBtn') && ($('#resetBtn').onclick = resetAll);
