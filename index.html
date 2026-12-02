@@ -152,7 +152,7 @@ h1.t{font-size:34px;line-height:1.15;margin:0 0 8px;max-width:900px}
 </head>
 <body>
 <div id="app"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="vendor/supabase.js"></script>
 <script>
 /* ============================================================ CONFIG */
 const SB_URL = 'https://njixyrfjsobkxkzjvxjs.supabase.co';
@@ -339,24 +339,24 @@ step(2,'b-grid','B · Abilities × levers', () => {
   </div>
   <div class="callout"><span class="lab">Pattern</span><b>Most ideas help the FT do a better, faster job, and give managers the signal earlier.</b></div>`;});
 step(2,'b-teams','B · Your teams', () => `
-  <div class="eyebrow">B · Five teams, five lenses</div><h1 class="t">Your team for the next hour</h1>
+  <div class="eyebrow">B · Five teams</div><h1 class="t">Your team for the next hour</h1>
   <p class="sub">Each team mixes business, central and IT people. Business leads; the ITCI note-taker types into the team link.</p>
   <div class="grid g5">${TEAMS.map(t=>`<div class="card" style="border-color:${t.c};padding:16px">
-    <div class="row" style="gap:10px"><div class="badge" style="background:${t.c};color:var(--navy);font-weight:900;font-size:15px;width:40px;height:40px">${t.id}</div><div><div class="lab" style="color:${t.c};font-size:10px">${t.kind}</div><h3 style="font-size:16px;margin:0">${t.lens}</h3></div></div>
+    <div class="row" style="gap:10px"><div class="badge" style="background:${t.c};color:var(--navy);font-weight:900;font-size:15px;width:40px;height:40px">${t.id}</div><h3 style="font-size:20px;margin:0">Team ${t.id.slice(1)}</h3></div>
     <div style="margin-top:14px;font-size:14px"><span style="color:var(--yellow);font-weight:800">★ ${t.lead}</span><div style="font-size:11px;color:var(--muted)">Team lead</div></div>
     ${t.mem.map(m=>`<div style="font-size:14px;margin-top:6px;color:var(--body)">${m}</div>`).join('')}
     <div style="margin-top:10px;font-size:14px">✍️ ${t.scribe} <span style="font-size:11px;color:var(--muted)">note-taker</span></div>
     <div class="row" style="margin-top:14px;gap:10px">${QR(linkTo('team/'+t.id.toLowerCase()),64)}<span style="font-family:monospace;font-size:12px;color:var(--cyan)">#/team/${t.id.toLowerCase()}</span></div></div>`).join('')}</div>
   <div class="src">Anil and Rasika float between tables.</div>`);
 step(2,'b-exercise','B · Group work', () => `
-  <div class="eyebrow">B · Group exercise · 15 min</div><h1 class="t">Five teams, five lenses: up to 3 idea cards each</h1>
+  <div class="eyebrow">B · Group exercise · 15 min</div><h1 class="t">Five teams: up to 3 idea cards each</h1>
   <p class="sub">Cards appear on the wall as they arrive. Start from the role and the pain, not the technology.</p>
   <div class="grid g5">${[['T1','🌱',['Walk one season of a grower: contract, inputs, visits, ESG survey.','Where does the FT type the most?','What do we see too late?']],
     ['T2','⚖️',['Follow one bale: delivery, classification, weighing, purchase.','Where are queues and disputes?','Which errors surface weeks later?']],
     ['T3','💰',['Follow one advance: from input credit to recovery at buying.','Which loans go bad, and when do we know?','What does the grower keep calling about?']],
     ['T4','🔗',['Follow one grower across the whole chain.','Where does a problem in one step surface late in another?','Example: a crop issue that becomes a loan loss.']],
     ['T5','🌍',['Compare your markets: what is the same, what is different?','Which idea works everywhere? Which needs local set-up?','Think offline and basic phones too.']]]
-   .map(([id,i,qs])=>{const t=team(id);return `<div class="card" style="border-color:${t.c};padding:16px"><div class="row" style="gap:10px"><div class="badge" style="background:${t.c};width:40px;height:40px;font-size:18px">${i}</div><div><div style="color:${t.c};font-weight:800;font-size:13px">${t.id}</div><h3 style="font-size:16px;margin:0">${t.lens}</h3></div></div>${qs.map(q=>`<p style="margin-top:10px;font-size:14px">› ${q}</p>`).join('')}</div>`;}).join('')}</div>
+   .map(([id,i,qs])=>{const t=team(id);return `<div class="card" style="border-color:${t.c};padding:16px"><div class="row" style="gap:10px"><div class="badge" style="background:${t.c};width:40px;height:40px;font-size:18px">${i}</div><div><h3 style="font-size:18px;margin:0">Team ${t.id.slice(1)}</h3><div style="color:${t.c};font-weight:800;font-size:12px">Start from: ${t.lens}</div></div></div>${qs.map(q=>`<p style="margin-top:10px;font-size:14px">› ${q}</p>`).join('')}</div>`;}).join('')}</div>
   <div class="grid g5" style="margin-top:14px">${TEAMS.map(t=>{const n=IDEAS.filter(i=>i.team===t.id).length;return `<div class="card" style="padding:12px;border-color:${t.c}"><div class="row">${tb(t.id)}<b>${n}/3 cards</b></div><div class="bar" style="margin-top:8px"><i style="width:${n/3*100}%;background:${t.c}"></i></div></div>`;}).join('')}</div>
   <div class="callout"><span class="lab">Rules</span><b>Max 3 cards per team. No idea is too big: anything that is not go-live goes on the roadmap.</b></div>`);
 step(2,'b-wall','B · Idea wall', () => {
@@ -376,7 +376,7 @@ step(3,'c-share','C · Share-back', () => {
   return `<div class="eyebrow">C · Share-back · 5 min</div><h1 class="t">Five teams, one minute each, your best idea</h1>
   <p class="sub">Pitch in four beats: who it helps · pain today · what AI does · why it matters.</p>
   <div class="grid g3">${sp.map((i,k)=>`<div class="card" style="border-color:${team(i.team).c};${k===0?'box-shadow:0 0 0 3px var(--yellow)':''}">
-    <div class="row">${tb(i.team)}<span style="color:var(--muted);font-size:13px">${team(i.team).lens}</span>${k===0?'<span class="chip" style="margin-left:auto;color:var(--yellow);border-color:var(--yellow)">● pitching now · 0:42</span>':''}</div>
+    <div class="row">${tb(i.team)}${k===0?'<span class="chip" style="margin-left:auto;color:var(--yellow);border-color:var(--yellow)">● pitching now · 0:42</span>':''}</div>
     <h3 style="margin-top:12px;font-size:21px">${ABIL[i.ab]} ${esc(i.name)}</h3><p>${esc(i.role)} · ${esc(i.pain)}</p></div>`).join('')}</div>
   <div class="callout"><span class="lab">Rule</span><b>Every card stays on the wall. Nothing is thrown away: it is either go-live or roadmap.</b></div>`;});
 step(3,'c-gate','C · Go-live gate', () => `
@@ -549,10 +549,10 @@ step(6,'f-summary','F · Summary', () => `
 function teamBody(){
   const st = STEPS[S.step], t = team(S.team), sec = st.sec, id = st.id;
   const mine = IDEAS.filter(i=>i.team===S.team);
-  const head = `<div class="row" style="margin-bottom:12px">${tb(t.id)}<b>Team ${t.id.slice(1)}</b><span style="color:var(--muted);font-size:13px">${t.lens}</span><span style="margin-left:auto;font-size:12px;color:var(--green)"><span class="dot"></span> live</span></div>`;
+  const head = `<div class="row" style="margin-bottom:12px">${tb(t.id)}<b>Team ${t.id.slice(1)}</b><span style="margin-left:auto;font-size:12px;color:var(--green)"><span class="dot"></span> live</span></div>`;
   const wait = (msg, sub) => head + `<div class="pcard" style="text-align:center;padding:30px 16px"><div style="font-size:40px">👀</div><h4 style="margin-top:10px">${msg}</h4><p style="color:var(--muted);font-size:14px">${sub}</p></div>
      <div class="pcard"><div class="lab" style="color:var(--yellow);font-size:10px">Now on screen</div><p style="margin-top:6px">${SECS[sec].k} · ${st.crumb}</p></div>`;
-  if (id==='b-teams') return head + `<div class="pcard" style="border-color:${t.c}"><div class="lab" style="color:${t.c};font-size:10px">${t.kind}</div><h4 style="margin-top:4px">${t.lens}</h4>
+  if (id==='b-teams') return head + `<div class="pcard" style="border-color:${t.c}"><h4 style="margin-top:4px">Team ${t.id.slice(1)}</h4>
      <p style="margin:10px 0 4px;color:var(--yellow);font-weight:800">★ ${t.lead} <span style="color:var(--muted);font-weight:400;font-size:12px">lead</span></p>${t.mem.map(m=>`<p style="margin:4px 0">${m}</p>`).join('')}<p style="margin-top:8px">✍️ ${t.scribe} <span style="color:var(--muted);font-size:12px">note-taker</span></p></div>
      <p style="color:var(--muted);font-size:13px">Keep this page open on one device. Your tasks appear here when it is your turn.</p>`;
   if (sec <= 1 || sec===2 && id!=='b-exercise' && id!=='b-wall') return wait('Follow the main screen', 'Your tasks appear here automatically when it is your turn.');
@@ -602,7 +602,7 @@ function teamBody(){
 
 /* ============================================================ STATE */
 const S = {view:'home', step:0, team:'T1', timer:{run:false,left:null,sec:null}, mins:10,
-  pollSel:[], ideaDraft:{ab:'Hears',mods:['Growing'],data:'Day 1'}, rmPlace:{}, live:false, demo:!LIVE, conn:'offline', fac:false};
+  pollSel:[], ideaDraft:{ab:'Hears',mods:['Growing'],data:'Day 1'}, rmPlace:{}, live:false, demo:!LIVE, conn:LIVE?'connecting':'offline', fac:false};
 let SCORES = [], VOTES = [], KV = {};
 const esc = s => String(s??'').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const team = id => TEAMS.find(t=>t.id===id) || TEAMS[0];
@@ -685,7 +685,9 @@ async function loadDemo(){
   await sb.from('ws_votes').upsert(vrows); await kvSet('demo', true); soon();
 }
 async function connect(){
-  if (!LIVE || !window.supabase) { if (!LIVE){ DEMO_IDEAS.forEach(d=>IDEAS.push(JSON.parse(JSON.stringify(d)))); } render(); return; }
+  if (!LIVE) { DEMO_IDEAS.forEach(d=>IDEAS.push(JSON.parse(JSON.stringify(d)))); render(); return; }
+  if (!window.supabase) { S.conn='error'; render(); const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js'; sc.onload=()=>connect(); sc.onerror=()=>setTimeout(connect,4000); document.head.appendChild(sc); return; }
+  if (sb) return;
   sb = window.supabase.createClient(SB_URL, SB_KEY, {realtime:{params:{eventsPerSecond:10}}});
   sb.channel('ws-all').on('postgres_changes',{event:'*',schema:'public'}, soon).subscribe();
   await loadAll(); setInterval(loadAll, 5000);
@@ -717,7 +719,7 @@ function rail(){
     `<div class="foot">Facilitator console</div>`;
 }
 function fmtT(s){ s=Math.max(0,Math.round(s)); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }
-function statusChip(){ const c = S.conn==='live'?'var(--green)':S.conn==='error'?'var(--pink)':'var(--yellow)'; return `<span class="pill" style="margin-left:0"><span class="dot" style="background:${c}"></span>${S.conn==='live'?'Live':S.conn==='error'?'Connection problem':'Offline demo'}</span>`; }
+function statusChip(){ const c = S.conn==='live'?'var(--green)':S.conn==='error'?'var(--pink)':'var(--yellow)'; return `<span class="pill" style="margin-left:0"><span class="dot" style="background:${c}"></span>${S.conn==='live'?'Live':S.conn==='error'?'Connection problem':S.conn==='connecting'?'Connecting…':'Offline demo'}</span>`; }
 function keepVals(){ const o={}; app.querySelectorAll('[data-k]').forEach(el=>{ o[el.dataset.k]=el.value; }); const a=document.activeElement; return {o, focus: a && a.dataset ? a.dataset.k : null}; }
 function restoreVals(k){ app.querySelectorAll('[data-k]').forEach(el=>{ if (k.o[el.dataset.k]!=null){ el.value=k.o[el.dataset.k]; const out=el.closest('.sl')?.querySelector('output'); if(out) out.textContent=el.value; } if (k.focus && el.dataset.k===k.focus) el.focus(); }); }
 let _lastHtml = '';
@@ -731,7 +733,7 @@ function render(){
       html = `<div class="mob" style="max-width:420px;justify-content:center;padding:40px 24px"><img src="${LOGO_A}" style="height:56px;align-self:center;margin-bottom:20px"><h3 style="text-align:center">Facilitator console</h3><div class="fld"><label>PIN</label><input id="pin" type="password" inputmode="numeric" data-k="pin"></div><button class="pbtn" id="pinGo">Open</button></div>`;
     } else {
     const nIdeas = IDEAS.length;
-    html = `<div class="proto"><span class="tag" style="${S.conn==='live'?'background:var(--green);color:#fff':''}">${S.conn==='live'?'LIVE':'OFFLINE DEMO'}</span>${statusChip()}
+    html = `<div class="proto"><span class="tag" style="${S.conn==='live'?'background:var(--green);color:#fff':''}">${S.conn==='live'?'LIVE':LIVE?'NOT CONNECTED':'OFFLINE DEMO'}</span>${statusChip()}
       <span class="pill" style="margin-left:0">${nIdeas} ideas · ${SCORES.length} scores · ${VOTERS()} votes</span>
       <span class="note" style="display:flex;gap:8px;align-items:center"><button class="ghost" id="lnk" style="background:transparent;border:1px solid #2F5BAA;color:var(--body);padding:5px 12px;border-radius:999px">🔗 Links</button><button class="ghost" id="demoBtn" style="background:transparent;border:1px solid #2F5BAA;color:var(--body);padding:5px 12px;border-radius:999px">Load demo data</button><button class="ghost" id="resetBtn" style="background:transparent;border:1px solid var(--pink);color:var(--pink);padding:5px 12px;border-radius:999px">Reset workshop</button></span></div>
       <div class="console"><aside class="rail">${rail()}</aside><div class="main">
@@ -742,7 +744,7 @@ function render(){
     </div></div>`;
     }
   } else if (S.view==='team' || S.view==='poll'){
-    html = `<div class="mob"><div class="hdr"><img src="${LOGO_A}" alt="Agri360 logo"><b style="font-size:14px">${S.view==='team'?'AI workshop · '+team(S.team).id:'AI workshop · poll'}</b><span style="margin-left:auto">${S.conn==='live'?'<span class="dot"></span>':S.conn==='error'?'<span class="dot" style="background:var(--pink)"></span>':''}</span></div>
+    html = `<div class="mob"><div class="hdr"><img src="${LOGO_A}" alt="Agri360 logo"><b style="font-size:14px">${S.view==='team'?'AI workshop · Team '+team(S.team).id.slice(1):'AI workshop · poll'}</b><span style="margin-left:auto">${S.conn==='live'?'<span class="dot"></span>':S.conn==='error'?'<span class="dot" style="background:var(--pink)"></span>':''}</span></div>
       <div class="body">${S.view==='team'?teamBody():pollBody()}</div><div class="ft">${BRAND.map(([c,w])=>`<i style="background:${c};flex:${w}"></i>`).join('')}</div></div>`;
   } else {
     html = homePage();
@@ -757,7 +759,7 @@ function render(){
 function homePage(){
   return `<div class="stage" style="min-height:100vh;padding:40px 48px 70px"><div class="logos"><img src="${LOGO_A}" alt="Agri360 logo"><img src="${LOGO_B}" alt="BAT logo"></div>
    <div class="eyebrow">Agri360 · AI in Agri workshop</div><h1 class="t">Links for today</h1><p class="sub">Each team opens its own link on one device. Everyone opens the poll on their phone in Section C.</p>
-   <div class="grid g5">${TEAMS.map(t=>`<a href="#/team/${t.id.toLowerCase()}" class="card" style="border-color:${t.c};text-decoration:none;color:#fff;text-align:center"><div class="lab" style="color:${t.c}">${t.id}</div><h3 style="font-size:16px">${t.lens}</h3><div style="margin:10px auto;width:max-content">${QR(linkTo('team/'+t.id.toLowerCase()),130)}</div></a>`).join('')}</div>
+   <div class="grid g5">${TEAMS.map(t=>`<a href="#/team/${t.id.toLowerCase()}" class="card" style="border-color:${t.c};text-decoration:none;color:#fff;text-align:center"><h3 style="font-size:22px;color:${t.c}">Team ${t.id.slice(1)}</h3><div style="margin:10px auto;width:max-content">${QR(linkTo('team/'+t.id.toLowerCase()),130)}</div></a>`).join('')}</div>
    <div class="grid g2" style="margin-top:16px;max-width:900px"><a href="#/poll" class="card" style="border-color:var(--pink);text-decoration:none;color:#fff" ><div class="row">${QR(linkTo('poll'),110)}<div><div class="lab" style="color:var(--pink)">Poll</div><h3>Everyone, on their phone</h3></div></div></a>
    <a href="#/facilitator" class="card" style="border-color:var(--cyan);text-decoration:none;color:#fff"><div class="lab" style="color:var(--cyan)">Facilitators</div><h3>Open the console (PIN)</h3></a></div>${brandBars()}</div>`;
 }
