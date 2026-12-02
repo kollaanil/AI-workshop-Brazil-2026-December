@@ -350,15 +350,14 @@ step(2,'b-teams','B · Your teams', () => `
   <div class="src">Anil and Rasika float between tables.</div>`);
 step(2,'b-exercise','B · Group work', () => `
   <div class="eyebrow">B · Group exercise · 15 min</div><h1 class="t">Five teams: up to 3 idea cards each</h1>
-  <p class="sub">Cards appear on the wall as they arrive. Start from the role and the pain, not the technology.</p>
-  <div class="grid g5">${[['T1','🌱',['Walk one season of a grower: contract, inputs, visits, ESG survey.','Where does the FT type the most?','What do we see too late?']],
-    ['T2','⚖️',['Follow one bale: delivery, classification, weighing, purchase.','Where are queues and disputes?','Which errors surface weeks later?']],
-    ['T3','💰',['Follow one advance: from input credit to recovery at buying.','Which loans go bad, and when do we know?','What does the grower keep calling about?']],
-    ['T4','🔗',['Follow one grower across the whole chain.','Where does a problem in one step surface late in another?','Example: a crop issue that becomes a loan loss.']],
-    ['T5','🌍',['Compare your markets: what is the same, what is different?','Which idea works everywhere? Which needs local set-up?','Think offline and basic phones too.']]]
-   .map(([id,i,qs])=>{const t=team(id);return `<div class="card" style="border-color:${t.c};padding:16px"><div class="row" style="gap:10px"><div class="badge" style="background:${t.c};width:40px;height:40px;font-size:18px">${i}</div><div><h3 style="font-size:18px;margin:0">Team ${t.id.slice(1)}</h3><div style="color:${t.c};font-weight:800;font-size:12px">Start from: ${t.lens}</div></div></div>${qs.map(q=>`<p style="margin-top:10px;font-size:14px">› ${q}</p>`).join('')}</div>`;}).join('')}</div>
-  <div class="grid g5" style="margin-top:14px">${TEAMS.map(t=>{const n=IDEAS.filter(i=>i.team===t.id).length;return `<div class="card" style="padding:12px;border-color:${t.c}"><div class="row">${tb(t.id)}<b>${n}/3 cards</b></div><div class="bar" style="margin-top:8px"><i style="width:${n/3*100}%;background:${t.c}"></i></div></div>`;}).join('')}</div>
-  <div class="callout"><span class="lab">Rules</span><b>Max 3 cards per team. No idea is too big: anything that is not go-live goes on the roadmap.</b></div>`);
+  <p class="sub">Same questions for every team. Cards appear on the wall as they arrive.</p>
+  <div class="grid g4">${[['🧑‍🌾','Pick a role','FT, grower, classifier, loans officer, manager: someone you know well.',C.cyan],
+    ['⏱️','Where is time lost?','What do they type, repeat or chase again and again?',C.green],
+    ['🚩','What do we see too late?','A crop, quality, loan or compliance problem, found after it costs us.',C.orange],
+    ['💡','What could AI do?','Use the four abilities and three levers as a menu: sees, hears, thinks, acts.',C.yellow]]
+   .map(([i,h,d,c],k)=>`<div class="card" style="border-color:${c}"><div class="row"><div class="badge" style="background:${c}">${i}</div><div><div class="lab" style="color:${c}">Step ${k+1}</div><h3 style="margin:0">${h}</h3></div></div><p style="margin-top:12px">${d}</p></div>`).join('')}</div>
+  <div class="grid g5" style="margin-top:16px">${TEAMS.map(t=>{const n=IDEAS.filter(i=>i.team===t.id).length;return `<div class="card" style="padding:12px;border-color:${t.c}"><div class="row"><b style="color:${t.c}">Team ${t.id.slice(1)}</b><b style="margin-left:auto">${n}/3 cards</b></div><div class="bar" style="margin-top:8px"><i style="width:${n/3*100}%;background:${t.c}"></i></div></div>`;}).join('')}</div>
+  <div class="callout"><span class="lab">Rules</span><b>Start from the role and the pain, not the technology. Max 3 cards. No idea is too big: anything not go-live goes on the roadmap.</b></div>`);
 step(2,'b-wall','B · Idea wall', () => {
   IDEAS.forEach(autoGroup); const groups=[...new Set(IDEAS.map(i=>i.grp))];
   return `<div class="eyebrow">B · Live idea wall</div><h1 class="t">${IDEAS.length} ideas from 5 teams ${DM('DUMMY')}</h1>
