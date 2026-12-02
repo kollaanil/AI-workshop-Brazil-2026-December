@@ -453,19 +453,19 @@ step(3,'c-matrix','C · Head + heart', () => {
 
 step(3,'c-building','C · Already building', () => `
   <div class="eyebrow">C · From idea to Agri360</div><h1 class="t">One of these ideas is already being built</h1>
-  <p class="sub">Voice capture inside Agri360, on a real phone.</p>
-  <div class="grid" style="grid-template-columns:auto 1fr;gap:40px;align-items:center">
-   <div style="width:330px;height:640px;border-radius:44px;border:10px solid #1b2b4d;background:#061433;overflow:hidden;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5)">
-     <video id="vsVid" src="media/voicescribe.mp4" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain;background:#000;display:block"
+  <p class="sub">An AI assistant inside the Agri360 field app, recorded on a real phone.</p>
+  <div class="grid" style="grid-template-columns:minmax(0,1fr) 290px;gap:22px;align-items:start;max-width:1300px">
+   <div style="border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:#000;aspect-ratio:16/9;position:relative">
+     <video id="vsVid" src="media/agri360-ai-feature.mp4" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain;display:block;background:#000"
        onerror="this.style.display='none';document.getElementById('vsPh').style.display='grid'"></video>
-     <div id="vsPh" style="display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:24px"><div><div style="font-size:54px">🎙️</div><h3 style="margin-top:12px">Video coming</h3><p style="color:var(--muted)">Screen recording will play here</p></div></div>
+     <div id="vsPh" style="display:none;position:absolute;inset:0;place-items:center;text-align:center"><div><div style="font-size:54px">🎙️</div><h3 style="margin-top:12px">Video could not load</h3></div></div>
    </div>
    <div>
-    ${[['🎙️','Speak instead of type','The FT talks; the form fills itself',C.cyan],['✅','Checked as it is captured','Gaps and mistakes flagged on the spot',C.green],['🔗','Inside Agri360','Not a separate app: same data, same flow',C.orange]]
-      .map(([i,h,d,c])=>`<div class="card row" style="border-color:${c};margin-bottom:12px;max-width:560px"><div class="badge" style="background:${c}">${i}</div><div><h3>${h}</h3><p>${d}</p></div></div>`).join('')}
-    <button class="pbtn" style="max-width:260px;margin-top:8px" onclick="const v=document.getElementById('vsVid'); if(v&&v.style.display!=='none'){ (v.requestFullscreen||v.webkitEnterFullscreen||(()=>{})).call(v); v.play(); }">▶ Play full screen</button>
+    ${[['💬','Ask in plain words','It knows the app\'s own steps and answers how-to questions',C.cyan],['📝','It fills the form','Give it the farmer\'s details; the registration fills itself',C.green],['✋','You review, you submit','The FT stays in control of every record',C.orange]]
+      .map(([i,h,d,c])=>`<div class="card" style="border-color:${c};margin-bottom:12px;padding:14px 16px"><div class="row" style="gap:10px"><div class="badge" style="background:${c};width:38px;height:38px;font-size:17px">${i}</div><h3 style="font-size:17px;margin:0">${h}</h3></div><p style="margin-top:8px;font-size:14px">${d}</p></div>`).join('')}
+    <button class="pbtn" style="margin-top:4px" onclick="const v=document.getElementById('vsVid'); if(v&&v.style.display!=='none'){ (v.requestFullscreen||v.webkitEnterFullscreen||(()=>{})).call(v); v.play(); }">▶ Play full screen</button>
    </div></div>
-  <div class="callout" style="border-color:var(--cyan)"><span class="lab" style="color:var(--cyan)">Next</span><b>This is what a go-live AI feature looks like. Now: who in business owns it?</b></div>`);
+  <div class="callout" style="border-color:var(--cyan);max-width:1300px"><span class="lab" style="color:var(--cyan)">Next</span><b>This is what a go-live AI feature looks like. Now: who in business owns it?</b></div>`);
 
 /* ---------- D */
 step(4,'d-ladder','D · Ladder', () => `
