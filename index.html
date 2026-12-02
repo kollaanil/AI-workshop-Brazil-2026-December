@@ -451,6 +451,22 @@ step(3,'c-matrix','C · Head + heart', () => {
     ${hiHeart&&hiHeart!==hiHead?`<p style="color:var(--body);margin-top:6px">❤️ <b>${esc(hiHeart.name)}</b>: popular, but not top on scores → next in line</p>`:''}</div></div>
   <div class="callout" style="border-color:var(--yellow)"><span class="lab" style="color:var(--yellow)">Next</span><b>Our recommendations → business picks 1–2 → it goes live with Agri360 (mock decision)</b></div>`;});
 
+step(3,'c-building','C · Already building', () => `
+  <div class="eyebrow">C · From idea to Agri360</div><h1 class="t">One of these ideas is already being built</h1>
+  <p class="sub">Voice capture inside Agri360, on a real phone.</p>
+  <div class="grid" style="grid-template-columns:auto 1fr;gap:40px;align-items:center">
+   <div style="width:330px;height:640px;border-radius:44px;border:10px solid #1b2b4d;background:#061433;overflow:hidden;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5)">
+     <video id="vsVid" src="media/voicescribe.mp4" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain;background:#000;display:block"
+       onerror="this.style.display='none';document.getElementById('vsPh').style.display='grid'"></video>
+     <div id="vsPh" style="display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:24px"><div><div style="font-size:54px">🎙️</div><h3 style="margin-top:12px">Video coming</h3><p style="color:var(--muted)">Screen recording will play here</p></div></div>
+   </div>
+   <div>
+    ${[['🎙️','Speak instead of type','The FT talks; the form fills itself',C.cyan],['✅','Checked as it is captured','Gaps and mistakes flagged on the spot',C.green],['🔗','Inside Agri360','Not a separate app: same data, same flow',C.orange]]
+      .map(([i,h,d,c])=>`<div class="card row" style="border-color:${c};margin-bottom:12px;max-width:560px"><div class="badge" style="background:${c}">${i}</div><div><h3>${h}</h3><p>${d}</p></div></div>`).join('')}
+    <button class="pbtn" style="max-width:260px;margin-top:8px" onclick="const v=document.getElementById('vsVid'); if(v&&v.style.display!=='none'){ (v.requestFullscreen||v.webkitEnterFullscreen||(()=>{})).call(v); v.play(); }">▶ Play full screen</button>
+   </div></div>
+  <div class="callout" style="border-color:var(--cyan)"><span class="lab" style="color:var(--cyan)">Next</span><b>This is what a go-live AI feature looks like. Now: who in business owns it?</b></div>`);
+
 /* ---------- D */
 step(4,'d-ladder','D · Ladder', () => `
   <div class="eyebrow">D · From informing to co-owning</div><h1 class="t">Business should own the choice, not just hear about it</h1>
