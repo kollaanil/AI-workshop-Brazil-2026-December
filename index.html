@@ -193,7 +193,8 @@ const DEMO_IDEAS = [
  {id:15,team:'T5',name:'Cross-market insight board',role:'Leaf leadership',pain:'Markets cannot compare like for like',ab:'Thinks',mods:['Across the chain'],gate:[1,0,1,1,1],votes:0,grp:'Answers on demand'},
 ];
 const FLAG = c => `<span style="display:inline-block;min-width:30px;text-align:center;font-size:11px;font-weight:900;letter-spacing:.06em;padding:2px 6px;border-radius:6px;background:#fff;color:#0E2B63">${c}</span>`;
-const MARKETS = [{n:'Brazil',c:'BR',g:30000,v:8},{n:'Pakistan',c:'PK',g:20000,v:6},{n:'Mexico',c:'MX',g:3000,v:6},{n:'Uganda',c:'UG',g:15000,v:5},{n:'Uzbekistan',c:'UZ',g:2000,v:6}];
+const MARKETS = [{n:'Brazil',c:'BR',g:30000,v:8},{n:'Pakistan',c:'PK',g:20000,v:6},{n:'Mexico',c:'MX',g:3000,v:6},{n:'Bangladesh',c:'BD',g:25000,v:5}];
+const HOME_MARKETS = [{n:'Brazil',c:'BR'},{n:'Pakistan',c:'PK'},{n:'Mexico',c:'MX'},{n:'Uganda',c:'UG'},{n:'Uzbekistan',c:'UZ'}];
 const COMMITS = [
  ['Share the go-live recommendations with business sponsors','Agri360 leads + Leaf Head per market'],
  ['Name a business owner for each pick','Business sponsor'],
@@ -531,12 +532,12 @@ step(6,'f-commit','F · Commitments', () => `
   <button class="ghost" id="addCm" style="margin-top:8px;background:var(--card);border:1px dashed var(--line);color:var(--body);border-radius:10px;padding:10px 16px">+ Add a next step</button>
   <div class="callout" style="border-color:var(--pink)"><span class="lab" style="color:var(--pink)">Close</span><b>Business picks, co-creates and launches. Agri360 makes it real.</b></div>`);
 step(6,'f-takeback','F · Take it home', () => {
-  const cards=MARKETS.map(m=>({t:m.n,f:FLAG(m.c),vis:m.g*m.v,who:`Leaf Head ${m.n}, FT champions`})).concat([{t:'Central teams',f:FLAG('HQ'),vis:MARKETS.reduce((s,m)=>s+m.g*m.v,0),who:'Programme leadership, PMO'}]);
+  const cards=HOME_MARKETS.map(h=>{const m=MARKETS.find(x=>x.c===h.c);return {t:h.n,f:FLAG(h.c),vis:m?m.g*m.v:null,who:`Leaf Head ${h.n}, FT champions`};}).concat([{t:'Central teams',f:FLAG('HQ'),vis:MARKETS.reduce((s,m)=>s+m.g*m.v,0),who:'Programme leadership, PMO'}]);
   return `<div class="eyebrow">F · Take it home</div><h1 class="t">Take this story back to your market</h1>
   <p class="sub">One card per market, pre-filled from today. Add one line and use it in your next leadership conversation.</p>
   <div class="grid g3">${cards.map(c=>`<div class="card" style="border-color:var(--cyan);padding:16px 18px"><div class="lab" style="color:var(--yellow);font-size:14px">${c.f} ${c.t}</div>
    <div style="margin-top:12px;font-weight:800;font-size:13px;color:var(--muted)">Go-live picks</div>${top3().map(i=>`<div style="font-size:14px;margin-top:3px">☐ ${esc(i.name)}</div>`).join('')}
-   <div style="margin-top:10px;font-size:14px"><span style="color:var(--muted);font-weight:800;font-size:13px">FT visits a year</span> &nbsp;<b style="color:var(--yellow)">${fmt(c.vis)}</b> ${DM('DUMMY')}</div>
+   ${c.vis!=null?`<div style="margin-top:10px;font-size:14px"><span style="color:var(--muted);font-weight:800;font-size:13px">FT visits a year</span> &nbsp;<b style="color:var(--yellow)">${fmt(c.vis)}</b> ${DM('DUMMY')}</div>`:''}
    <div style="margin-top:6px;font-size:14px"><span style="color:var(--muted);font-weight:800;font-size:13px">Bring in</span> &nbsp;${c.who}</div>
    <div style="margin-top:10px;font-weight:800;font-size:13px;color:var(--muted)">One question for our leadership</div><div style="border-bottom:1px solid var(--line);height:24px"></div></div>`).join('')}</div>`;});
 step(6,'f-summary','F · Summary', () => `
