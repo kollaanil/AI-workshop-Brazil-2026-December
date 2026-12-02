@@ -155,8 +155,8 @@ h1.t{font-size:34px;line-height:1.15;margin:0 0 8px;max-width:900px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ============================================================ CONFIG */
-const SB_URL = '';   // e.g. https://xxxx.supabase.co
-const SB_KEY = '';   // anon / publishable key (public)
+const SB_URL = 'https://njixyrfjsobkxkzjvxjs.supabase.co';
+const SB_KEY = 'sb_publishable_beXOqoFQCcvga_Zk2ivj2w_Z1fTwnxh';   // publishable (public) key
 const PIN = '2026';  // facilitator console PIN
 const LIVE = !!(SB_URL && SB_KEY);
 
@@ -679,7 +679,9 @@ async function loadDemo(){
   const sc=[], votes=[];
   data.forEach((r,k)=>{ const d=DEMO_IDEAS[k]; if(d.v==null) return; scorers({team:d.team}).forEach((t,j)=>sc.push({idea_id:r.id,team:t,val:+(d.v+(j-1)*0.2).toFixed(2),fea:+(d.f+(1-j)*0.2).toFixed(2)})); for(let n=0;n<d.votes;n++) votes.push(r.id); });
   await sb.from('ws_scores').upsert(sc);
-  const vrows=[]; for(let n=0;n<24;n++){ vrows.push({voter:'demo'+n, ideas:[votes[(n*3)%votes.length],votes[(n*3+1)%votes.length],votes[(n*3+2)%votes.length]].filter((x,i,a)=>a.indexOf(x)===i)}); }
+  const NV=24, tot=data.reduce((s,r,k)=>s+(DEMO_IDEAS[k].votes||0),0), ballots=Array.from({length:NV},()=>[]); let ptr=0;
+  data.map((r,k)=>[r.id, Math.round((DEMO_IDEAS[k].votes||0)*NV*3/Math.max(1,tot))]).sort((a,b)=>b[1]-a[1]).forEach(([id,n])=>{ for(let c=0;c<n;c++){ for(let t=0;t<NV;t++){ const bl=ballots[(ptr+t)%NV]; if(bl.length<3&&!bl.includes(id)){ bl.push(id); ptr=(ptr+t+1)%NV; break; } } } });
+  const vrows=ballots.map((ids,n)=>({voter:'demo'+n, ideas:ids})).filter(v=>v.ideas.length);
   await sb.from('ws_votes').upsert(vrows); await kvSet('demo', true); soon();
 }
 async function connect(){
