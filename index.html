@@ -429,8 +429,9 @@ step(3,'c-matrix','C · Head + heart', () => {
      return `<g><circle cx="${X(i.f)}" cy="${Y(i.v)}" r="${r}" fill="${on?'#FBBA00':'#00B1EB'}" fill-opacity="${on?.85:.35}" stroke="${on?'#FBBA00':'#00B1EB'}" stroke-width="2"/>
      <text x="${X(i.f)}" y="${ty}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" paint-order="stroke" stroke="#0b2250" stroke-width="4">${esc(i.name)}</text></g>`;}).join('');
   const hiHead = p.filter(i=>!t3.includes(i.id)).sort((a,b)=>(b.v+b.f)-(a.v+a.f))[0], hiHeart = p.filter(i=>!t3.includes(i.id)).sort((a,b)=>b.votes-a.votes)[0];
-  return `<div class="eyebrow">C · Head + heart</div><h1 class="t">Head plus heart: our go-live recommendations</h1>
-  <p class="sub">Position = head (average scores, split at the room average). Bubble size = heart (poll votes). Drawn automatically.</p>
+  const NOPOLL = VOTERS()===0;
+  return `<div class="eyebrow">C · ${NOPOLL?'Scores':'Head + heart'}</div><h1 class="t">${NOPOLL?'Our go-live recommendations':'Head plus heart: our go-live recommendations'}</h1>
+  <p class="sub">${NOPOLL?'Position = average team scores for value and feasibility, split at the room average. Drawn automatically.':'Position = head (average scores, split at the room average). Bubble size = heart (poll votes). Drawn automatically.'}</p>
   <div class="grid" style="grid-template-columns:auto 1fr;gap:26px">
    <svg width="${W}" height="${H}" style="background:#0b2250;border-radius:14px">
      <rect x="${X(mf)}" y="${Y(vy[1])}" width="${X(fx[1])-X(mf)}" height="${Y(mv)-Y(vy[1])}" fill="#1F5A3A"/>
@@ -445,10 +446,10 @@ step(3,'c-matrix','C · Head + heart', () => {
      <text x="16" y="${H/2}" text-anchor="middle" fill="#FBBA00" font-size="12" font-weight="800" letter-spacing="3" transform="rotate(-90 16 ${H/2})">VALUE →</text>
      ${bub}</svg>
    <div><div class="lab" style="color:var(--yellow);margin-bottom:10px">Our recommendation to business ${DM('DUMMY')}</div>
-    ${top3().map((i,k)=>`<div class="card row" style="border-color:var(--yellow);margin-bottom:10px"><div class="badge" style="background:var(--yellow);color:var(--navy);font-weight:900">${k+1}</div><div style="flex:1"><h3>${ABIL[i.ab]} ${esc(i.name)}</h3><p>Value ${i.v.toFixed(1)} · Feasibility ${i.f.toFixed(1)} · ${i.votes} votes</p></div>${tb(i.team)}</div>`).join('')}
-    <div class="lab" style="color:var(--cyan);margin:18px 0 8px">Where head and heart disagree</div>
+    ${top3().map((i,k)=>`<div class="card row" style="border-color:var(--yellow);margin-bottom:10px"><div class="badge" style="background:var(--yellow);color:var(--navy);font-weight:900">${k+1}</div><div style="flex:1"><h3>${ABIL[i.ab]} ${esc(i.name)}</h3><p>Value ${i.v.toFixed(1)} · Feasibility ${i.f.toFixed(1)}${NOPOLL?'':` · ${i.votes} votes`}</p></div>${tb(i.team)}</div>`).join('')}
+    ${NOPOLL?'':`<div class="lab" style="color:var(--cyan);margin:18px 0 8px">Where head and heart disagree</div>
     ${hiHead?`<p style="color:var(--body)">🧠 <b>${esc(hiHead.name)}</b>: strong scores, fewer votes → sharpen the story</p>`:''}
-    ${hiHeart&&hiHeart!==hiHead?`<p style="color:var(--body);margin-top:6px">❤️ <b>${esc(hiHeart.name)}</b>: popular, but not top on scores → next in line</p>`:''}</div></div>
+    ${hiHeart&&hiHeart!==hiHead?`<p style="color:var(--body);margin-top:6px">❤️ <b>${esc(hiHeart.name)}</b>: popular, but not top on scores → next in line</p>`:''}`}</div></div>
   <div class="callout" style="border-color:var(--yellow)"><span class="lab" style="color:var(--yellow)">Next</span><b>Our recommendations → business picks 1–2 → it goes live with Agri360 (mock decision)</b></div>`;});
 
 step(3,'c-building','C · Already building', () => `
@@ -558,7 +559,7 @@ step(6,'f-takeback','F · Take it home', () => {
    <div style="margin-top:10px;font-weight:800;font-size:13px;color:var(--muted)">One question for our leadership</div><div style="border-bottom:1px solid var(--line);height:24px"></div></div>`).join('')}</div>`;});
 step(6,'f-summary','F · What we achieved', () => {
   const rec=top3(), hz=h=>IDEAS.filter(i=>hzOf(i)===h).length;
-  const stats=[[IDEAS.length,'AI ideas',C.cyan],[TEAMS.length,'teams, across markets',C.blue],[SCORES.length,'peer scores',C.yellow],[VOTERS(),'votes from the room',C.pink],[rec.length,'go-live recommendations',C.green]];
+  const stats=[[IDEAS.length,'AI ideas',C.cyan],[TEAMS.length,'teams, across markets',C.blue],[SCORES.length,'peer scores',C.yellow],(VOTERS()?[VOTERS(),'votes from the room',C.pink]:[passed().length,'passed the go-live tests',C.pink]),[rec.length,'go-live recommendations',C.green]];
   return `<div class="eyebrow">F · Today</div><h1 class="t">What we achieved today</h1>
   <p class="sub">In one morning, this room went from "what can AI do?" to go-live AI ideas and a roadmap, chosen by us.</p>
   <div class="grid g5" style="gap:12px">${stats.map(([n,l,c])=>`<div class="card" style="border-color:${c};text-align:center;padding:16px 10px"><div style="font-size:54px;font-weight:900;line-height:1;color:${c}">${n}</div><p style="margin-top:8px;color:#fff;font-size:15px">${l}</p></div>`).join('')}</div>
